@@ -1,6 +1,12 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administrar perfil</title><link rel="stylesheet" href="/admin/style.css"></head>
-<body><main><header><p class="eyebrow">MAXIMOGRAU46</p><h1>Administrar botão</h1><p>Altere o texto e o destino do botão da sua página.</p></header>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Administrar páginas</title><link rel="stylesheet" href="/admin/style.css"></head>
+<body><main><header><p class="eyebrow">MAXIMOGRAU46</p><h1>Suas páginas</h1><p>Mesma foto e aparência. Texto, destino e cor próprios para cada página.</p></header>
 <form id="login-form" hidden><label for="password">Senha de administrador</label><input id="password" type="password" autocomplete="current-password" required><button>Entrar</button></form>
-<form id="settings-form" hidden><label for="title">Nome do botão</label><input id="title" maxlength="60" required placeholder="Texto do botão"><label for="url">Link de destino</label><input id="url" type="url" maxlength="2048" required placeholder="https://..."><button id="save">Salvar alterações</button><p class="hint">As alterações serão exibidas para todos os visitantes.</p><button id="logout" class="secondary" type="button">Sair</button></form>
-<p id="status" role="status" aria-live="polite">Carregando painel…</p><a href="/" target="_blank" rel="noopener">Ver página ↗</a></main><script src="/admin/app.js"></script></body></html>
+<section id="manager" hidden><div class="toolbar"><h2>Páginas criadas</h2><button id="new-page" type="button">+ Nova página</button></div><div id="page-list"></div><button id="reload" class="secondary" type="button">Recarregar lista</button>
+<form id="settings-form" hidden><h2 id="editor-heading">Editar página</h2><label for="slug">Endereço da página</label><div class="slug-field"><span>/</span><input id="slug" maxlength="60" placeholder="oferta" autocomplete="off"></div><p id="page-address" class="hint"></p><p class="hint">Acentos viram letras simples: promoção fica promocao. Espaços viram hífens.</p>
+<label for="title">Nome dentro do botão</label><input id="title" maxlength="60" required placeholder="Lançamento de 10">
+<label for="url">Link de destino do botão</label><input id="url" type="url" maxlength="2048" placeholder="https://..."><p class="hint">Se deixar vazio, o botão fica sem destino até você configurar.</p>
+<fieldset><legend>Cor do botão</legend><div id="color-options"></div></fieldset><div id="button-preview" class="preview-button"><span id="preview-title">Lançamento de 10</span></div>
+<div class="form-actions"><button id="save">Salvar página</button><button id="cancel" class="secondary" type="button">Cancelar</button></div></form>
+<button id="logout" class="secondary" type="button">Sair</button></section>
+<p id="status" role="status" aria-live="polite">Carregando painel…</p><a href="/" target="_blank" rel="noopener">Ver página principal ↗</a></main><script src="/admin/app.js"></script></body></html>
