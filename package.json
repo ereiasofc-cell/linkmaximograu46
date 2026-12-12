@@ -1,10 +1,10 @@
 {
-  "name": "modelo-pagina-links",
+  "name": "linkmaximograu46",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "check": "node --check app.js && node --check admin/app.js && node --check api/admin.js && node --check api/config.js && node --check lib/admin.js && node --check lib/config-store.js && node --check server.js && node --check build.js",
+    "check": "node --check app.js && node --check admin/app.js && node --check api/admin.js && node --check api/config.js && node --check api/page.js && node --check lib/admin.js && node --check lib/config-store.js && node --check lib/render-page.js && node --check server.js && node --check build.js",
     "build": "node build.js"
   }
 }

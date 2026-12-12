@@ -1,4 +1,19 @@
 {
-  "title": "Clique aqui 🚀",
-  "url": "https://kar.hgnb.net/LLZQnepr"
+  "version": 2,
+  "pages": [
+    {
+      "id": "principal",
+      "slug": "",
+      "title": "Clique aqui 🚀",
+      "url": "https://kar.hgnb.net/LLZQnepr",
+      "color": "red"
+    },
+    {
+      "id": "pagina2",
+      "slug": "pagina2",
+      "title": "Seu botão",
+      "url": "",
+      "color": "red"
+    }
+  ]
 }

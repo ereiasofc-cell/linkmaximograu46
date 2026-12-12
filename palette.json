@@ -1,0 +1,62 @@
+[
+  {
+    "id": "blue",
+    "name": "Azul",
+    "swatch": "#22bed5",
+    "filter": "hue-rotate(195deg)"
+  },
+  {
+    "id": "red",
+    "name": "Vermelho",
+    "swatch": "#ed3c47",
+    "filter": "none"
+  },
+  {
+    "id": "green",
+    "name": "Verde",
+    "swatch": "#34cb73",
+    "filter": "hue-rotate(125deg) saturate(1.1)"
+  },
+  {
+    "id": "gold",
+    "name": "Dourado",
+    "swatch": "#efbe47",
+    "filter": "hue-rotate(55deg) saturate(1.15)"
+  },
+  {
+    "id": "orange",
+    "name": "Laranja",
+    "swatch": "#fa8b3d",
+    "filter": "hue-rotate(25deg) saturate(1.4)"
+  },
+  {
+    "id": "purple",
+    "name": "Roxo",
+    "swatch": "#a57aea",
+    "filter": "hue-rotate(275deg) saturate(1.2)"
+  },
+  {
+    "id": "pink",
+    "name": "Rosa",
+    "swatch": "#f278bd",
+    "filter": "hue-rotate(320deg) saturate(1.15)"
+  },
+  {
+    "id": "navy",
+    "name": "Azul escuro",
+    "swatch": "#335bb9",
+    "filter": "hue-rotate(230deg) saturate(1.3) brightness(.65)"
+  },
+  {
+    "id": "silver",
+    "name": "Prateado",
+    "swatch": "#bac4ce",
+    "filter": "grayscale(1) brightness(1.2)"
+  },
+  {
+    "id": "black",
+    "name": "Preto",
+    "swatch": "#49515c",
+    "filter": "grayscale(1) brightness(.42)"
+  }
+]
