@@ -1,15 +1,27 @@
-# Ativar o novo admin
+# Painel de páginas
 
-O painel `/admin` está montado, mas sem credenciais e sem repositório associado.
+O painel /admin mantém o login e o armazenamento no GitHub. Esta atualização reutiliza as variáveis de ambiente já configuradas; não exige trocar senha, segredo de sessão ou token.
 
-No projeto NOVO da Vercel, defina novas variáveis:
+## Editar
 
-- `ADMIN_PASSWORD`: nova senha com pelo menos 12 caracteres.
-- `ADMIN_SESSION_SECRET`: novo segredo aleatório com pelo menos 32 caracteres.
-- `GITHUB_CONFIG_TOKEN`: novo token restrito ao novo repositório, com Contents Read and write.
-- `GITHUB_CONFIG_REPO`: seu-usuario/novo-repositorio.
-- `GITHUB_CONFIG_BRANCH`: branch usada pelo novo repositório, normalmente main.
+Entre com a senha atual e escolha Editar na página desejada.
 
-Não reutilize as credenciais do projeto anterior. Depois faça redeploy e abra `/admin`. O painel altera apenas o texto e o destino do botão. O arquivo `config.json` salva esses valores no novo GitHub; não há banco de dados. A página verifica atualizações periodicamente.
+- Editar botão: texto, link e fonte.
+- Paleta de cores: duas cores livres para botão, controle, borda da foto, iluminação do topo e brilho circulante.
+- Degradê do fundo: duas cores próprias para o fundo.
 
-Para teste local, defina as variáveis de senha e sessão no terminal e `LOCAL_ADMIN_CONFIG=1`; o salvamento usa o arquivo local. Nunca envie valores reais para o GitHub. A opção de arquivo local é ignorada na Vercel.
+Clique em Salvar página para validar e gravar no mesmo config.json do GitHub. As páginas antigas continuam válidas: usam a paleta azul e a fonte condensada quando os novos campos estão ausentes. Textos, destinos e endereços existentes são preservados. A foto e o @ abrem o Instagram. O layout não inclui rodapé.
+
+## Variáveis existentes
+
+ADMIN_PASSWORD, ADMIN_SESSION_SECRET, GITHUB_CONFIG_TOKEN, GITHUB_CONFIG_REPO e GITHUB_CONFIG_BRANCH mantêm o funcionamento atual. Não envie seus valores ao repositório.
+
+Para testes locais isolados, use credenciais temporárias com LOCAL_ADMIN_CONFIG=1 e CONFIG_LOCAL_FILE apontando para uma cópia de teste. A opção local é ignorada na Vercel.
+
+## Verificação
+
+- npm run check
+- node --test tests/layout.test.js
+- npm run build
+
+Os testes usam credenciais geradas e arquivo temporário, sem alterar a produção.

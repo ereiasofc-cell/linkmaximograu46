@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
       cache = { value, until: Date.now() + 15000 };
       const page = value.pages.find(page => page.slug === (params.get('slug') || ''));
       if (!page) return auth.json(res, 404, { error: 'Página não encontrada.' });
-      return auth.json(res, 200, { title:page.title,url:page.url,color:page.color,slug:page.slug });
+      return auth.json(res, 200, { title:page.title,url:page.url,color:page.color,slug:page.slug,backgroundStart:page.backgroundStart,backgroundEnd:page.backgroundEnd,buttonStart:page.buttonStart,buttonEnd:page.buttonEnd,buttonFont:page.buttonFont });
     } catch { return auth.json(res, 503, { error: 'Não foi possível carregar as páginas.' }); }
   }
   if (req.method !== 'POST') { res.setHeader('Allow','GET, POST'); return auth.json(res,405,{error:'Método não permitido.'}); }
@@ -39,7 +39,7 @@ module.exports = async (req, res) => {
     return auth.json(res,200,{ ...value,palette:store.palette });
   } catch (error) {
     const errors = {
-      INVALID_CONFIG:[400,'Informe um texto de até 60 caracteres e um link HTTP ou HTTPS válido.'],
+      INVALID_CONFIG:[400,'Confira o texto (até 60 caracteres), o link HTTP/HTTPS, as cores e a fonte escolhida.'],
       INVALID_SLUG:[400,'Use letras, números e hífens no endereço. Nomes como admin e api são reservados.'],
       DUPLICATE_SLUG:[409,'Esse endereço já está em uso. Escolha outro nome.'],
       INVALID_COLOR:[400,'Escolha uma das dez cores disponíveis.'],
