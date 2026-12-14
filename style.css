@@ -7,3 +7,8 @@
 
 /* Um único link cobre todo o card, inclusive controle, texto e espaços. */
 .launch-card{display:block;text-decoration:none;color:inherit;cursor:pointer}.launch-card[aria-disabled=true]{cursor:default}
+
+/* Pulsação suave do card inteiro. */
+.launch-card{animation:launch-card-pulse 2.2s ease-in-out infinite;transform-origin:center}
+@keyframes launch-card-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.launch-card{animation:none}}
