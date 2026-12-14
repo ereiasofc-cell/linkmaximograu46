@@ -73,3 +73,21 @@ test('Production auth and API persist colors through the real local store', asyn
   assert.deepEqual(disk.pages[1],saved.pages[1]);
   const route=await fetch(origin+'/pagina2');assert.equal(route.status,200);assert.ok((await route.text()).includes('class="launch-controller"'));
 });
+
+
+test('The entire launch card is a single destination link with no nested anchors', () => {
+  const page=store.validate(config).pages[0];
+  const html=render(page);
+  const card=html.match(/<a class="launch-card"[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(card,'The card must be an actual link');
+  assert.ok(card[0].includes('href="'+page.url.replace(/&/g,'&amp;')+'"'));
+  assert.ok(card[0].includes('target="_blank"'));
+  assert.ok(card[1].includes('class="launch-controller"'));
+  assert.ok(card[1].includes('class="platform-copy"'));
+  assert.ok(card[1].includes('<div class="elsa-ribbon">'));
+  assert.ok(card[1].includes('class="elsa-ribbon-title"'));
+  assert.ok(!card[1].includes('<a '),'No nested link or extra keyboard focus');
+  const disabled=render({...page,url:''}).match(/<a class="launch-card"[^>]*>/)[0];
+  assert.ok(disabled.includes('aria-disabled="true"'));
+  assert.ok(!disabled.includes('href='));
+});

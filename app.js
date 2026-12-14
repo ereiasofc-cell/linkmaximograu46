@@ -1,4 +1,4 @@
-const button = document.querySelector('.elsa-ribbon');
+const button = document.querySelector('.launch-card');
 const title = document.querySelector('.elsa-ribbon-title');
 const slug = decodeURIComponent(location.pathname).replace(/^\/|\/$/g,'');
 function fitTitle(){title.style.fontSize='';const available=title.clientWidth-32;const width=title.scrollWidth-32;if(width>available)title.style.fontSize=Math.max(12,parseFloat(getComputedStyle(title).fontSize)*available/width)+'px';}
@@ -214,7 +214,7 @@ function paint(rim, h, f, blue, magenta) {
 }
 
 
-const el=button,motion=matchMedia('(prefers-reduced-motion: reduce)');let rim=pill(1,1),h=1,raf=0,visible=true,frame=0,last=0;
+const el=document.querySelector('.elsa-ribbon'),motion=matchMedia('(prefers-reduced-motion: reduce)');let rim=pill(1,1),h=1,raf=0,visible=true,frame=0,last=0;
 function draw(){const palette=document.body.style;const primary=hex(palette.getPropertyValue('--button-start')||'#0066ff',[0,102,255]);const highlight=hex(palette.getPropertyValue('--button-end')||'#38bdf8',[56,189,248]);el.style.setProperty('--glow-arcs',paint(rim,h,frame%FRAMES,primary,highlight));}
 function tick(now){raf=0;if(last)frame+=(now-last)*.001*(FRAMES/5.4);last=now;draw();raf=requestAnimationFrame(tick);}
 function sync(){const play=visible&&!document.hidden&&!motion.matches;if(play&&!raf){last=0;raf=requestAnimationFrame(tick);}if(!play&&raf){cancelAnimationFrame(raf);raf=0;last=0;}if(!raf){if(motion.matches)frame=0;draw();}}
