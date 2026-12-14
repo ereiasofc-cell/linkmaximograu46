@@ -10,6 +10,8 @@ async function refreshConfig(){
   const data=await response.json();
   if(typeof data.title!=='string'||!data.title.trim())return;
   title.textContent=data.title;
+  document.querySelector('.instruction-copy').textContent=data.instructionText??'Você só precisa clicar no botão abaixo para acessar o link 🤑';
+  document.querySelector('.platform-copy strong').textContent=data.cardLabel??'LANÇAMENTO';
   if(data.url){const url=new URL(data.url);if(!['https:','http:'].includes(url.protocol))return;button.href=url.href;button.removeAttribute('aria-disabled');}
   else{button.removeAttribute('href');button.setAttribute('aria-disabled','true');}
   document.body.dataset.buttonColor=data.color;

@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
       cache = { value, until: Date.now() + 15000 };
       const page = value.pages.find(page => page.slug === (params.get('slug') || ''));
       if (!page) return auth.json(res, 404, { error: 'Página não encontrada.' });
-      return auth.json(res, 200, { title:page.title,url:page.url,color:page.color,slug:page.slug,backgroundStart:page.backgroundStart,backgroundEnd:page.backgroundEnd,buttonStart:page.buttonStart,buttonEnd:page.buttonEnd,buttonFont:page.buttonFont });
+      return auth.json(res, 200, { title:page.title,url:page.url,color:page.color,slug:page.slug,backgroundStart:page.backgroundStart,backgroundEnd:page.backgroundEnd,buttonStart:page.buttonStart,buttonEnd:page.buttonEnd,buttonFont:page.buttonFont,instructionText:page.instructionText,cardLabel:page.cardLabel });
     } catch { return auth.json(res, 503, { error: 'Não foi possível carregar as páginas.' }); }
   }
   if (req.method !== 'POST') { res.setHeader('Allow','GET, POST'); return auth.json(res,405,{error:'Método não permitido.'}); }

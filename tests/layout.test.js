@@ -16,8 +16,8 @@ test('Existing pages retain their destinations and accept the new palette schema
     assert.equal(page.url, original.url);
     assert.equal(page.title, original.title);
     assert.equal(page.slug, original.slug);
-    assert.equal(page.buttonStart, '#0066ff');
-    assert.equal(page.buttonFont, 'condensed');
+    assert.equal(page.buttonStart, original.buttonStart??'#0066ff');
+    assert.equal(page.buttonFont, original.buttonFont??'condensed');
   }
   for (const field of ['buttonStart','buttonEnd','backgroundStart','backgroundEnd']) {
     assert.throws(() => store.validate({pages:[{...pages[0],[field]:'red;display:none'}]}), /INVALID_CONFIG/);
@@ -26,7 +26,7 @@ test('Existing pages retain their destinations and accept the new palette schema
 });
 
 test('Dynamic render applies saved colors, escapes text and keeps profile links', () => {
-  const page={...store.validate(config).pages[0],title:'Oferta <especial>',buttonStart:'#e9092b',buttonEnd:'#ff7185',buttonFont:'georgia'};
+  const page={...store.validate(config).pages[0],title:'Oferta <especial>',buttonStart:'#e9092b',buttonEnd:'#ff7185',buttonFont:'georgia',instructionText:'Acesse aqui 🚀 <seguro>',cardLabel:'OFERTA 🎮'};
   const html=render(page);
   assert.ok(html.includes('--button-start:#e9092b'));
   assert.ok(html.includes('--button-font:Georgia,serif'));
@@ -56,14 +56,14 @@ test('Production auth and API persist colors through the real local store', asyn
   const cookie=login.headers.get('set-cookie').split(';')[0];
   const initial=await (await fetch(origin+'/api/config?manage=1',{headers:{Cookie:cookie}})).json();
   const original=initial.pages[0];
-  const page={...original,buttonStart:'#e9092b',buttonEnd:'#ff7185',backgroundStart:'#101114',backgroundEnd:'#121018',buttonFont:'georgia'};
+  const page={...original,buttonStart:'#e9092b',buttonEnd:'#ff7185',backgroundStart:'#101114',backgroundEnd:'#121018',buttonFont:'georgia',instructionText:'Acesse aqui 🚀 <seguro>',cardLabel:'OFERTA 🎮'};
   assert.equal((await post('/api/config',{action:'update',page,revision:initial.revision},cookie,'https://wrong-origin.invalid')).status,403);
   const response=await post('/api/config',{action:'update',page,revision:initial.revision},cookie);
   assert.equal(response.status,200);
   const saved=await response.json();
   assert.equal(saved.pages[0].url,original.url);
   assert.equal(saved.pages[0].title,original.title);
-  assert.equal(saved.pages[0].buttonStart,'#e9092b');
+  assert.equal(saved.pages[0].buttonStart,'#e9092b');assert.equal(saved.pages[0].instructionText,'Acesse aqui 🚀 <seguro>');assert.equal(saved.pages[0].cardLabel,'OFERTA 🎮');
   assert.equal((await post('/api/config',{action:'update',page,revision:initial.revision},cookie)).status,409);
   const publicPage=await (await fetch(origin+'/api/config')).json();
   assert.equal(publicPage.buttonEnd,'#ff7185');
@@ -90,4 +90,13 @@ test('The entire launch card is a single destination link with no nested anchors
   const disabled=render({...page,url:''}).match(/<a class="launch-card"[^>]*>/)[0];
   assert.ok(disabled.includes('aria-disabled="true"'));
   assert.ok(!disabled.includes('href='));
+});
+
+test('Editable copy supports emojis, escaped HTML, empty values and legacy defaults',()=>{
+ const original=store.validate(config).pages[0];
+ const page=store.validate({pages:[{...original,instructionText:'Clique 🚀 <script>',cardLabel:'OFERTA 🎮'}]}).pages[0];
+ const html=render(page);assert.ok(html.includes('Clique 🚀 &lt;script&gt;'));assert.ok(html.includes('OFERTA 🎮'));
+ const empty=render({...page,instructionText:'',cardLabel:''});assert.ok(empty.includes('<p class="instruction-copy"></p>'));
+ assert.equal(original.cardLabel,'LANÇAMENTO');assert.ok(original.instructionText.includes('🤑'));
+ for(const extra of [{instructionText:'x'.repeat(301)},{cardLabel:'x'.repeat(81)},{instructionText:123},{cardLabel:{}}])assert.throws(()=>store.validate({pages:[{...original,...extra}]}),/INVALID_CONFIG/);
 });

@@ -30,7 +30,7 @@ function renderList() {
  $('#new-page').disabled=!canEdit||busy;$('#reload').disabled=busy;
 }
 const fontFamilies={condensed:'Impact,Arial Narrow,sans-serif',system:'system-ui,sans-serif',arial:'Arial,sans-serif',georgia:'Georgia,serif',trebuchet:'Trebuchet MS,sans-serif',monospace:'monospace'};
-function editorValues(){return {title:$('#title').value,backgroundStart:$('#backgroundStart').value,backgroundEnd:$('#backgroundEnd').value,buttonStart:$('#buttonStart').value,buttonEnd:$('#buttonEnd').value,buttonFont:$('#buttonFont').value};}
+function editorValues(){return {instructionText:$('#instructionText').value,cardLabel:$('#cardLabel').value,title:$('#title').value,backgroundStart:$('#backgroundStart').value,backgroundEnd:$('#backgroundEnd').value,buttonStart:$('#buttonStart').value,buttonEnd:$('#buttonEnd').value,buttonFont:$('#buttonFont').value};}
 function preview() {
  for(const id of ['backgroundStart','backgroundEnd','buttonStart','buttonEnd'])$('#'+id+'-value').textContent=$('#'+id).value;
  $('#gradient-preview').style.background='linear-gradient(155deg,'+$('#backgroundStart').value+','+$('#backgroundEnd').value+')';
@@ -38,6 +38,8 @@ function preview() {
  $('#palette-preview').style.setProperty('--palette-highlight',$('#buttonEnd').value);
  $('#button-preview').style.background='linear-gradient(115deg,'+$('#buttonStart').value+','+$('#buttonEnd').value+')';
  $('#preview-title').style.fontFamily=fontFamilies[$('#buttonFont').value];
+ $('#preview-instruction').textContent=$('#instructionText').value;
+ $('#preview-card-label').textContent=$('#cardLabel').value;
  $('#preview-title').textContent=$('#title').value||'Nome do botão';
  $('#page-address').textContent=fullAddress(currentId==='principal'?'':slug($('#slug').value));
 }
@@ -45,8 +47,9 @@ function editPage(page) {
  currentId=page?.id||null;dirty=false;form.hidden=false;
  $('#editor-heading').textContent=page?'Editar página':'Nova página';
  $('#slug').value=page?.slug||'';$('#slug').disabled=currentId==='principal';$('#slug').required=currentId!=='principal';
+ $('#instructionText').value=page?.instructionText??'Você só precisa clicar no botão abaixo para acessar o link 🤑';$('#cardLabel').value=page?.cardLabel??'LANÇAMENTO';
  $('#title').value=page?.title||'ACESSAR AGORA';$('#url').value=page?.url||'';
- for(const input of [$('#slug'),$('#title'),$('#url')])input.readOnly=!canEdit;
+ for(const input of [$('#slug'),$('#title'),$('#url'),$('#instructionText'),$('#cardLabel')])input.readOnly=!canEdit;
  $('#backgroundStart').value=page?.backgroundStart||'#101114';$('#backgroundEnd').value=page?.backgroundEnd||'#101114';
  $('#buttonStart').value=page?.buttonStart||'#0066ff';$('#buttonEnd').value=page?.buttonEnd||'#38bdf8';$('#buttonFont').value=page?.buttonFont||'condensed';for(const section of form.querySelectorAll('details'))section.open=false;for(const input of form.querySelectorAll('input[type=color]'))input.dispatchEvent(new Event('wheel-sync'));$('#save').disabled=!canEdit;preview();
  form.scrollIntoView({behavior:'smooth',block:'nearest'});
