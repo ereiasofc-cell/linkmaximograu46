@@ -5,13 +5,15 @@
       "id": "principal",
       "slug": "",
       "title": "ACESSE AGORA",
-      "url": "https://www.cc899r.vip/?id=143753594",
+      "url": "https://lei.hgnb.net/WDDFdhky",
       "color": "gold",
       "backgroundStart": "#0a0b0d",
       "backgroundEnd": "#0a0b0d",
       "buttonStart": "#e80007",
       "buttonEnd": "#b8645b",
-      "buttonFont": "condensed"
+      "buttonFont": "condensed",
+      "instructionText": "Você só precisa clicar no botão abaixo para acessar o link 🤑",
+      "cardLabel": "LANÇAMENTO DE 10"
     },
     {
       "id": "pagina2",
@@ -23,7 +25,9 @@
       "backgroundEnd": "#101114",
       "buttonStart": "#0066ff",
       "buttonEnd": "#38bdf8",
-      "buttonFont": "condensed"
+      "buttonFont": "condensed",
+      "instructionText": "Você só precisa clicar no botão abaixo para acessar o link 🤑",
+      "cardLabel": "LANÇAMENTO"
     }
   ]
 }
