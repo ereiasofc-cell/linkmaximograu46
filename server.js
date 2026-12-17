@@ -13,7 +13,7 @@ async function handler(req, res) {
   }
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); return res.end(); }
   const relative = pathname === '/' ? 'index.html' : ['/admin', '/admin/'].includes(pathname) ? 'admin/index.html' : pathname.slice(1);
-  const allowed = ['index.html','style.css','app.js','palette.json','admin/index.html','admin/app.js','admin/style.css'];
+  const allowed = ['index.html','style.css','app.js','secondary.css','secondary.js','palette.json','admin/index.html','admin/app.js','admin/style.css'];
   if (!allowed.includes(relative) && !/^assets\/[a-zA-Z0-9_.-]+$/.test(relative)) { res.writeHead(404); return res.end(); }
   const file = path.join(__dirname, relative);
   fs.stat(file, (error, stat) => {

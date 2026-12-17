@@ -7,7 +7,7 @@ const output = path.join(root,'dist');
 const config = validate(JSON.parse(fs.readFileSync(path.join(root,'config.json'),'utf8')));
 fs.mkdirSync(path.join(output,'assets'),{recursive:true});
 fs.cpSync(path.join(root,'admin'),path.join(output,'admin'),{recursive:true});
-for(const file of ['style.css','app.js','palette.json'])fs.copyFileSync(path.join(root,file),path.join(output,file));
+for(const file of ['style.css','app.js','palette.json','secondary.css','secondary.js'])fs.copyFileSync(path.join(root,file),path.join(output,file));
 for(const file of fs.readdirSync(path.join(root,'assets')))if(/\.(png|jpe?g|webp|mp4|otf|ttf|woff2?)$/i.test(file))fs.copyFileSync(path.join(root,'assets',file),path.join(output,'assets',file));
 fs.writeFileSync(path.join(output,'index.html'),render(config.pages.find(page=>page.id==='principal')));
 console.log('Build preparado: página principal, admin, paleta editável e rotas dinâmicas.');
